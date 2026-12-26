@@ -1,0 +1,29 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+.success{
+    text-align: center;
+    margin:20px 0px 0px 140px;
+    font-size: larger;
+}
+.box{
+    width:1050px;
+}
+.circle{
+    color:green;
+    border:6px solid green;
+    border-radius: 100%;
+    width:90px;
+    text-align: center;
+    margin:20px 0px 0px 430px;
+}
+.circle h1{
+    color:green;
+}
+.button button{
+    width:120px;
+   
+}
+.button{
+    display: flex;
+    gap:3px;
+     margin:20px 0px 0px 10px;
+}

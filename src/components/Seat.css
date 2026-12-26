@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+
+
+.seat-page {
+    background-color: hsl(90, 17%, 9%);
+    color: #C9A227;
+    min-height: 100vh;
+    padding: 25px;
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+}
+
+.queen {
+    text-align: left;
+    margin: 20px 35px;
+}
+
+.booking-details {
+    text-align: left;
+    margin: 30px 35px;
+}
+
+.screen {
+    background-color: white;
+    color: black;
+    width: 50%;
+    margin: 35px auto;
+    padding: 12px;
+    border-radius: 50% 50% 5px 5px;
+}
+
+.seat-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap:1px;
+    margin: 20px;
+}
+
+.seat-row {
+    display: flex;
+    align-items: center;
+    gap: 1px;
+}
+
+.row-name {
+    margin-right: 1px;
+}
+
+.seat {
+    width: 34px;
+    height: 34px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-weight: 400;
+}
+
+.seat.available {
+    background-color: #C9A227;
+    color: black;
+}
+
+.seat.booked {
+    background-color: #777;
+    color: white;
+    cursor: not-allowed;
+}
+
+.seat.selected {
+    background-color: #219653;
+    color: white;
+}
+
+.seat-legend {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 25px;
+}
+
+.seat-info {
+    margin: 10px;
+    text-align: center;
+}
+.booking-details{
+    display: flex;
+}
+.right-content{
+    margin:left;
+    margin:35px;
+
+}

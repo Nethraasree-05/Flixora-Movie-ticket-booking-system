@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+body{
+    background-color: hsl(90, 17%, 9%);
+    color:#C9A227;
+    margin:0%;
+    font-family:Tahoma, Verdana, sans-serif;
+    display: block;
+}
+.queen{
+    font-family: 'Poppins', sans-serif;
+    margin:35px;
+    text-align: left;
+}
+.totla h2{
+    color:#C9A227;
+}
+.top-left{
+    text-align: left;
+   margin: 40px;
+ }
+ .main-content img{
+    margin-left: 40px;
+    display: block;
+    text-align: left;
+    width: 380px;
+ }
+ .flex{
+    display:flex;
+ }
+ .flex h2,p{
+    margin:20px;
+    font-size: large;
+ }
+.right-content h1,h4{
+     text-align: left;
+     margin:10px;
+     color:#C9A227;
+
+}
+.right-content h4{
+    margin-top: 20px;
+}
+.right-content button{
+    width: 90px;
+    border-radius: 4px;
+    gap: 1px;
+}
+.option-btn {
+    padding: 12px 10px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.option-btn.selected {
+    background-color: transparent;
+    color:green;
+    border: 2px solid #C9A227;
+}
+.proceed{
+    text-align: right;
+    box-sizing:content-box;
+    width:250px;
+    margin: 45px 850px;
+   
+}
+.proceed button{
+    border-radius:3px;
+}
+.bu{
+    gap:0px;
+    display:inline-flex;
+    padding:10px 0px 0px;
+}
