@@ -1,6 +1,6 @@
 
 import React from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import Home from "./components/Home";
 import Explore from "./components/Explore";
 import Timing from "./components/Timing";
@@ -10,9 +10,16 @@ import Conform from "./components/Conform";
 import MyBookings from "./components/MyBookings";
 
 
+function ScrollToTop() {
+    const { pathname } = useLocation();
+    React.useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+    return null;
+}
+
 function App() {
     return (
         <BrowserRouter>
+            <ScrollToTop />
             <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/explore" element={<Explore />} />

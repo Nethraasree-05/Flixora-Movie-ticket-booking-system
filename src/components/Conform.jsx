@@ -1,7 +1,9 @@
+import Navbar from "./Navbar";
+import Empty from "./Empty";
 
 import React, { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import "./Conform.css";
+import { API_URL } from "../api";
 import jsPDF from "jspdf";
 
 function Conform() {
@@ -16,7 +18,7 @@ function Conform() {
     const [error, setError] = useState("");
 
     if (!movie || !selectedSeats) {
-        return <h2>No booking details found</h2>;
+        return <Empty text="No booking details found" />;
     }
 
     const price = selectedSeats.length * 200;
@@ -27,7 +29,7 @@ function Conform() {
             setError("");
 
             const response = await fetch(
-                "https://flixora-movie-ticket-booking-system.onrender.com/api/bookings",
+                `${API_URL}/api/bookings`,
                 {
                     method: "POST",
                     headers: {
@@ -73,6 +75,8 @@ function Conform() {
         doc.text(`Total Tickets: ${selectedSeats.length}`, 20, 100);
         doc.text(`Total Amount: Rs. ${price}`, 20, 115);
 
+        doc.text(`Booking ID: ${booking._id}`, 20, 130);
+
         doc.save("FLIXORA-Ticket.pdf");
     };
 
@@ -82,7 +86,7 @@ function Conform() {
                 <div className="flex">
                     <div className="top">
 
-                        <h2 className="queen">FLIXORA</h2>
+                        <Navbar />
 
                         {!booking ? (
                             <div className="success">
@@ -95,7 +99,8 @@ function Conform() {
                                     {loading ? "Saving..." : "Confirm Booking"}
                                 </button>
 
-                                {error && <p>{error}</p>}
+                                {loading && <p>The server may take up to a minute to wake up.</p>}
+                                {error && <p className="error">{error}</p>}
                             </div>
                         ) : (
                             <>

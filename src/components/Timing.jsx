@@ -1,6 +1,7 @@
+import Navbar from "./Navbar";
+import Empty from "./Empty";
 import React, { useState } from "react";
 import { useLocation } from "react-router-dom";
-import "./Timing.css";
 import { useNavigate } from "react-router-dom";
 function Timing() {
     const navigate = useNavigate();
@@ -8,16 +9,22 @@ function Timing() {
     const [selectedTime, setSelectedTime] = useState("");
 
     const location = useLocation();
+    // today + next 3 days
+    const dates = [0, 1, 2, 3].map((i) => {
+        const d = new Date();
+        d.setDate(d.getDate() + i);
+        return d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+    });
     const movie = location.state?.movie;
 
     if (!movie) {
-        return <h2>No movie selected</h2>;
+        return <Empty text="No movie selected" />;
     }
 
     return(
     
           <div className="total">
-            <h2 className="queen">FLIXORA</h2>
+            <Navbar />
             <div className="top-left">
                 
         <h2>Selected Movie</h2>
@@ -28,24 +35,25 @@ function Timing() {
              <div className="right-content">
             <h1>{movie.mname}</h1>
              
-            <h4>Rating: {movie.ratings}|Duration: {movie.duration}</h4>
+            <h4>Rating: {movie.ratings} | Duration: {movie.duration}</h4>
             
              
             <h3>Select Date</h3>
             <div className="bu">
-           {["Dec 2", "Dec 3", "Dec 4", "Dec 5"].map((date) => (
+           {dates.map((date) => (
     <button
+        key={date}
         className={selectedDate === date ? "option-btn selected" : "option-btn"}
         onClick={() => setSelectedDate(date)}
     >
         {date}
     </button>
 ))}          </div>
-            <br />  <br />
             <h3>Select Timing</h3>
             <div className="bu">
            {["10:00 AM", "1:30 PM", "6:00 PM", "9:00 PM"].map((time) => (
     <button
+        key={time}
         className={selectedTime === time ? "option-btn selected" : "option-btn"}
         onClick={() => setSelectedTime(time)}
     >

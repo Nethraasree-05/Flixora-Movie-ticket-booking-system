@@ -1,23 +1,24 @@
+import Navbar from "./Navbar";
+import Empty from "./Empty";
 import React from "react";
 import { useLocation } from "react-router-dom";
-import "./Summary.css";
 import { useNavigate } from "react-router-dom";
 import popcorn from "../images/popcorn.png";
 function Summary(){
     const location = useLocation();
       const navigate = useNavigate();
-    const { movie, selectedDate, selectedTime, selectedSeats } = location.state;
-    const price=selectedSeats.length*200;
-    if (!movie) {
-        return <h2>No booking details found</h2>;
+    const { movie, selectedDate, selectedTime, selectedSeats } = location.state || {};
+        if (!movie || !selectedSeats) {
+        return <Empty text="No booking details found" />;
     }
+    const price = selectedSeats.length * 200;
 
     return(
         
         <div className="main">
+            <Navbar />
             <div className="flex">
           <div className="top">
-            <h2 className="queen">FLIXORA</h2>
             <div className="box">
             <div className="booking-details">
                 <img src={movie.image} alt={movie.mname} width="250" />
@@ -42,7 +43,7 @@ function Summary(){
             </div>
           </div>
               <div className="conform">
-                <img src={popcorn}  width="380" />
+                <img src={popcorn} alt="Popcorn" />
                 <p>Ready to Book</p>
                 <p>confirm your</p>
                 <p>Booking to get</p>

@@ -1,6 +1,7 @@
+import Navbar from "./Navbar";
+import Empty from "./Empty";
 import React, { useState } from "react";
 import { useLocation } from "react-router-dom";
-import "./Seat.css";
 import { useNavigate } from "react-router-dom";
 function Seat() {
     
@@ -26,17 +27,17 @@ function Seat() {
         );
     };
 
-    const price = 150;
+    const price = 200;
     const total = selectedSeats.length * price;
 
     if (!movie) {
-        return <h2>No booking details found</h2>;
+        return <Empty text="No booking details found" />;
     }
 
     return (
         <div className="seat-page">
 
-            <h2 className="queen">FLIXORA</h2>
+            <Navbar />
 
             <div className="booking-details">
                 <img src={movie.image} alt={movie.mname} width="250" />
@@ -88,9 +89,9 @@ function Seat() {
             </div>
 
             <div className="seat-legend">
-                <span>🟨 Available</span>
-                <span>⬜ Booked</span>
-                <span>🟩 Selected</span>
+                <span><i className="available" />Available</span>
+                <span><i className="booked" />Booked</span>
+                <span><i className="selected" />Selected</span>
             </div>
 
             <div className="seat-info">
@@ -98,6 +99,7 @@ function Seat() {
               
 
                 <p>Selected Seats: {selectedSeats.join(", ") || "None"}</p>
+                <p>Total: ₹{total}</p>
 
                
              <div className="proceed">

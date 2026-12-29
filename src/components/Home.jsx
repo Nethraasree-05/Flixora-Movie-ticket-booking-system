@@ -1,5 +1,5 @@
+import Navbar from "./Navbar";
 import React from "react";
-import "./Home.css";
 import { Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 import movies1 from "../images/movies1.png";
@@ -42,22 +42,12 @@ function Home(){
 ];
     return(
         <div className="container">
-            <nav className="navbar">
-            
-                <h2 className="queen">FLIXORA</h2>
-            <div className="nav">
-                 <Link to="/">Home</Link>
-                 <Link to="/explore">Explore Movies</Link>
-                 <Link to="/mybooking">My Booking</Link>
-            </div>
-            </nav>
+            <Navbar />
 
             <div className="topic">
                 <div className="left-content">
-                       <br /><br /><br /><br />
                     <h1>Movie Ticket</h1>
                     <h1>Booking System</h1>
-                       <br />
                <div className="t1">
                     <h2>Book your favourite movie</h2>
                     <h2>Enjoy the show</h2>
@@ -67,10 +57,8 @@ function Home(){
                     <img src={movies1} alt="movie poster" />
             </div>
             </div>
-            <br />   <br />
             <div className="pop-movies">
                 <h2>Popular Movies</h2>
-                <br />
                   <div className="movies-shows">
                     {
                         movies.map(function(movie){

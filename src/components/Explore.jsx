@@ -1,6 +1,6 @@
+import Navbar from "./Navbar";
 import React from "react";
 import { Link, useNavigate } from "react-router-dom";
-import "./Explore.css";
 import movies2 from "../images/movies2.png";
 import bkuf from "../images/bkuf.png";
 import anbilavan from "../images/anbilavan.png";
@@ -86,7 +86,7 @@ function Explore(){
             },
             {
             id:"10",
-            mname:"Obesession",
+            mname:"Obsession",
             ratings:"4.5",
             duration:"2hr23min",
             image:obess
@@ -137,20 +137,13 @@ function Explore(){
     ];
     return(
         <div className="whole">
-            <nav className="navbar">
-                <h2 className="queen">FLIXORA</h2>
-            <div className="nav">
-                 <Link to="/">Home</Link>
-                 <Link to="/explore">Explore Movies</Link>
-                 <Link to="/mybooking">My Booking</Link>
-            </div>  
-            </nav>
+            <Navbar />
             <div className="big-image">
                   <img src={movies2} alt="big-image" />
             </div>
-            <br />
+            
             <div className="title">
-                <h2>Availble Movies</h2>
+                <h2>Available Movies</h2>
                 <h3>Choose your favourite movie</h3>
             </div>
              <div className="movies-shows">
