@@ -27,7 +27,7 @@ function Conform() {
             setError("");
 
             const response = await fetch(
-                "http://localhost:5000/api/bookings",
+                "https://flixora-movie-ticket-booking-system.onrender.com/api/bookings",
                 {
                     method: "POST",
                     headers: {

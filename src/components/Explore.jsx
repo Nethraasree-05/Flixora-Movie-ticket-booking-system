@@ -142,7 +142,7 @@ function Explore(){
             <div className="nav">
                  <Link to="/">Home</Link>
                  <Link to="/explore">Explore Movies</Link>
-                 <Link to="/bookings">My Booking</Link>
+                 <Link to="/mybooking">My Booking</Link>
             </div>  
             </nav>
             <div className="big-image">
